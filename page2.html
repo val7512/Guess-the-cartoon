@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+ <html>
+ <head>
+
+<title>Guess the Princess</title>
+
+ </head>
+<body id="page" style="background-image: url('9.jpg'); background-size: cover; background-repeat: no-repeat; background-position: center; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: 10vh; box-sizing: border-box; height: 100vh; margin: 0; color: white">
+
+ <h1 id="title">Round 1: Pick the correct photo</h1>
+<div id="choices" style="display: flex; gap: 20px;">
+  <button onclick="check('A')" style="display: flex; flex-direction: column; align-items: center; padding: 10px;">
+<img id="imgA" src="1.jpg" width="180" height="270" style="object-fit: cover;">
+<span id="textA">A: Sturt </span>
+  </button>
+  <button onclick="check('B')" style="display: flex; flex-direction: column; align-items: center; padding: 10px;">
+<img id="imgB" src="2.jpg" width="180" height="270" style="object-fit: cover;">
+   <span id="textB">B: Marsha and Bear</span>
+</button>
+  </div>
+   <p id="msg" style="font-weight: bold;"></p>
+ <button id="nextBtn" onclick="nextRound()" style="display: none;">Next</button>
+<a id="againBtn" href="index.html" style="display: none;"><button>Play Again?</button></a>
+  <script>
+var round = 1;
+function check(choice) {
+if (round == 1) {
+  if (choice == "B") {
+document.getElementById("msg").innerHTML = "Correct";
+} else {
+document.getElementById("msg").innerHTML = "Wrong! the answer is B: Marsha and the Bear.";
+}
+document.getElementById("nextBtn").style.display = "block";
+}
+
+else if (round == 2) {
+  if (choice == "B") {
+document.getElementById("msg").innerHTML = "Correct";
+} else {
+document.getElementById("msg").innerHTML = "Wrong, The answer is B: Doraemon!.";
+}
+document.getElementById("nextBtn").style.display = "block";
+}
+
+  else if (round == 3) {
+  if (choice == "A") {
+document.getElementById("msg").innerHTML = "Correct!";
+} else {
+document.getElementById("msg").innerHTML = "Wrong, The answer is A: Scooby dooby doo";
+}
+document.getElementById("nextBtn").innerHTML = "Finish";
+document.getElementById("nextBtn").style.display = "block";
+}
+  else if (round == 4) {
+  if (choice == "A") {
+document.getElementById("msg").innerHTML = "Correct!";
+} else {
+document.getElementById("msg").innerHTML = "Wrong, The answer is A: Spongebob and Patrick.";
+}
+document.getElementById("nextBtn").innerHTML = "Finish";
+document.getElementById("nextBtn").style.display = "block";
+}
+
+
+} 
+ function nextRound() {
+round = round + 1;
+document.getElementById("msg").innerHTML = "";
+document.getElementById("nextBtn").style.display = "none";
+ if (round == 2) {
+document.getElementById("title").innerHTML = "Round 2: Pick the correct photo";
+document.getElementById("imgA").src = "3.jpg";
+document.getElementById("textA").innerHTML = "A:Paw patrol";
+document.getElementById("imgB").src = "4.jpg";
+document.getElementById("textB").innerHTML = "B: Doraemon";
+}
+ else if (round == 3) {
+document.getElementById("title").innerHTML = "Round 3: Pick the correct photo!";
+document.getElementById("imgA").src = "5.jpg";
+document.getElementById("textA").innerHTML = "A: Scooby dooby doo";
+document.getElementById("imgB").src = "6.jpg";
+document.getElementById("textB").innerHTML = "B: Dora";
+}
+ else if (round == 3) {
+document.getElementById("title").innerHTML = "Round 4: Pick the correct photo!";
+document.getElementById("imgA").src = "7.jpg";
+document.getElementById("textA").innerHTML = "A: Spongebob and Patrick";
+document.getElementById("imgB").src = "8.jpg";
+document.getElementById("textB").innerHTML = "B: Barbie dream house";
+}
+
+
+ else {
+document.getElementById("title").innerHTML = "Well done!!";
+document.getElementById("choices").style.display = "none";
+document.getElementById("againBtn").style.display = "block";
+}
+
+}
+   </script>
+</body>
+</html>
